@@ -1,0 +1,248 @@
+
+/* =========================================
+   1. GENERAL RESET
+   Removes default browser spacing and makes
+   element sizing easier to manage.
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   2. BODY
+   Centers the page content both horizontally
+   and vertically.
+========================================= */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+
+    background-color: #f4f6f9;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 15px;
+}
+
+
+/* =========================================
+   3. HEADINGS
+========================================= */
+
+h1,
+h2 {
+    color: #222;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   4. PARAGRAPHS
+========================================= */
+
+p {
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   5. FORMS
+   Creates a white card around signup and
+   signin forms.
+========================================= */
+
+form {
+    width: 100%;
+    max-width: 420px;
+
+    background-color: #fff;
+
+    padding: 30px;
+
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   6. FORM LABELS
+========================================= */
+
+label {
+    display: block;
+
+    font-weight: bold;
+    font-size: 14px;
+
+    margin-bottom: 6px;
+
+    color: #444;
+}
+
+
+/* =========================================
+   7. INPUT FIELDS
+   Applies the same styling to text, email
+   and password inputs.
+========================================= */
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+
+    padding: 12px;
+
+    font-size: 15px;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    background-color: #fff;
+
+    outline: none;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+
+/* Changes the input appearance when clicked */
+
+input:focus {
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+
+/* =========================================
+   8. FORM SPACING
+========================================= */
+
+form p {
+    margin-bottom: 18px;
+}
+
+
+/* =========================================
+   9. SUBMIT BUTTON
+========================================= */
+
+button[type="submit"] {
+    width: 100%;
+
+    padding: 12px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    color: #fff;
+    background-color: #2563eb;
+
+    border: none;
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+
+/* Button hover effect */
+
+button[type="submit"]:hover {
+    background-color: #1d4ed8;
+}
+
+
+/* =========================================
+   10. LINKS
+========================================= */
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+
+    font-weight: 500;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   11. WELCOME PAGE LIST
+========================================= */
+
+ul {
+    list-style: none;
+
+    display: flex;
+    gap: 15px;
+
+    margin-top: 15px;
+}
+
+li a {
+    display: inline-block;
+
+    padding: 10px 20px;
+
+    background-color: #2563eb;
+    color: #fff;
+
+    border-radius: 6px;
+
+    transition: background-color 0.2s;
+}
+
+li a:hover {
+    background-color: #1d4ed8;
+    text-decoration: none;
+}
+
+
+/* =========================================
+   12. SMALL SCREEN RESPONSIVENESS
+   Makes everything comfortable on phones.
+========================================= */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 20px 15px;
+    }
+
+    form {
+        padding: 22px;
+    }
+
+    ul {
+        flex-direction: column;
+        width: 100%;
+        max-width: 420px;
+    }
+
+    li a {
+        display: block;
+        text-align: center;
+    }
+}
