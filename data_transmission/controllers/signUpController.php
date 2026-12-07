@@ -2,70 +2,52 @@
 // database connection
 require_once("../config/database.php");
 
-// print out submitetd information
-// print_r($_POST);    //  returns submited info in form of arrays
-// var_dump($_POST);   //  returns the datatype of $_POST
+$error = "";
 
 // Extracting user post data
 if(isset($_POST["submit"])){
-    $username = $_POST["fullname"];
-    $email = $_POST["email"];
-    $gender = $email = $_POST["gender"];
-    $password = $_POST["password"];
+    $username = trim($_POST["fullname"] ?? "");
+    $email = trim($_POST["email"] ?? "");
+    $gender = trim($_POST["gender"] ?? "");
+    $password = trim($_POST["password"] ?? "");
 
-    // display user data
-    // echo "<h1>User Data</h1>";
-    // echo "<ul>
-    //         <li>Username: $username</li>
-    //         <li>Email: $email</li>
-    //         <li>Gender: $gender</li>
-    //         <li>Yes your password is: $password</li>
-    //     </ul>";
-}
+    // Basic validation before sending data to mySQL.
+    if (empty($fullName)) {
+        $error = "Enter a name";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $error = "Enter a valid email";
+    } elseif (strlen($password) < 8) {
+        $error = "Enter a password of at least 8 characters";
+    } else {
+        // 1. Hash the password 
+        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
+        // 2. Escape text values before placing them in the query
+        $username = mysqli_real_escape_string($conn, $username);
+        $email = mysqli_real_escape_string($conn, $email);
+        $passwordHash = mysqli_real_escape_string($conn, $passwordHash);
 
-// table
-// query
-$query = "CREATE TABLE IF NOT EXISTS user( uid INT PRIMARY KEY AUTO_INCREMENT PRIMARY KEY, username VARCHAR(100) NOT NULL, email VARCHAR(100) UNIQUE NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, password VARCHAR(100) NOT NULL, gender enum('male', 'female', 'Other') NOT NULL);";
+        // 3. Build the INSERT query.
+        $sql = "INSERT INTO user (username, email, password, gender) VALUES ('$username', '$email', '$passwordHash', '$gender')";
 
-// Insert to database
-if(mysqli_query($conn, $query)){
-    echo "Table created successfully";
-} else {
-    echo "Error: " . mysqli_error($conn);
-}
+        // 4. Execute the INSERT query 
+        try {
+            mysqli_query($conn, $sql);
+            header("Location: ../../../views/login.php");
+            exit;
+        } catch (mysqli_sql_exception $e) {
+            if ((int)$e->getCode() === 1062) {
+                $_SESSION['error'] = "That email address is already registered!!";
+            } else {
+                error_log("Signup query error: " . $e->getMessage());
+                $_SESSION['error'] = "The account not created. Try again u bitch.";
+            }
 
-// $insert = "INSERT INTO `user`(`username`, `email`, `password`, `gender`) VALUES ('$username', '$email', '$password', '$gender');";
-
-// // Insert to database
-// if(mysqli_query($conn, $insert)){
-//     echo "Registration successfull";
-// } else {
-//     echo "Error: " . mysqli_error($conn);
-// }
-
-//insertion phase
-$hash = password_hash($password, PASSWORD_DEFAULT);
-
-$stmt = mysqli_prepare(
-    $conn, 
-    "INSERT INTO user (username, email, password, gender) VALUES (?, ?, ?, ?)"
-);
-
-mysqli_stmt_bind_param($stmt, "ssss", $username, $email, $hash, $gender);
-
-if (mysqli_stmt_execute($stmt)) {
-    header("Location: ../views/login.php");
-} else {
-    // duplicated email
-    if (mysqli_errno($conn) === 1062){
-        echo "This email is already registered.";
-    }else {
-        error_log("Signup insertion Error: ". mysqli_error($conn));
-        echo "Could not create account.";
+            // Redirect back to the signup page to display error
+            header("Location: ../../../views/signup.php");
+            exit;
+        }
     }
 }
-
-mysqli_stmt_close($stmt);
 
 ?>

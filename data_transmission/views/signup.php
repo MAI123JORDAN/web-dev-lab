@@ -19,9 +19,14 @@
             <input type="email" name="email" placeholder="Enter Email" required>
         </p>
         <p>
-            <label>Gender:</label><br>
-            <input type="text" name="gender" placeholder="Enter your gender" required>
+            <label>Gender:</label>
+            <input type="radio" id="male" name="gender" value="Male" required>
+            <label for="male">Male</label>
+
+            <input type="radio" id="female" name="gender" value="Female" required>
+            <label for="female">Female</label>
         </p>
+
         <p>
             <label>Password:</label><br>
             <input type="password" name="password" placeholder="Enter password" required>
@@ -34,5 +39,17 @@
     </form>
 
     <p>Already have an account? <a href="login.php">Sign In</a></p>
+
+    <!-- Display Sign in Error Message -->
+    <?php
+        if (!empty($_SESSION['error'])) {
+            echo 
+                '<div
+                    style="color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 10px; margin-bottom: 15px; border-radius: 4px;">' . $_SESSION['error'] . 
+                '</div>';
+            unset($_SESSION['error']); // Clear error after showing it once
+        }
+    ?>
+
 </body>
 </html>

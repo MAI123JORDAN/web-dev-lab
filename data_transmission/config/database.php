@@ -14,5 +14,13 @@ if(!$conn){
     echo "connected successfully";
 }
 
- 
+// table create
+$query = "CREATE TABLE IF NOT EXISTS user( uid INT PRIMARY KEY AUTO_INCREMENT PRIMARY KEY, username VARCHAR(100) NOT NULL, email VARCHAR(100) UNIQUE NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, password VARCHAR(100) NOT NULL, gender enum('male', 'female', 'Other') NOT NULL);";
+
+// Insert to database
+if(mysqli_query($conn, $query)){
+    echo "Table created successfully";
+} else {
+    echo "Error: " . mysqli_error($conn);
+}
 ?>
