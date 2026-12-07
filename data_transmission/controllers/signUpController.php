@@ -1,8 +1,10 @@
 <?php
+session_start();
 // database connection
 require_once("../config/database.php");
 
-$error = "";
+// Make sure MySQLi throws exceptions so the catch block works
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 // Extracting user post data
 if(isset($_POST["submit"])){
@@ -12,11 +14,12 @@ if(isset($_POST["submit"])){
     $password = trim($_POST["password"] ?? "");
 
     // Basic validation before sending data to mySQL.
-    if (empty($fullName)) {
+    if (empty($username)) {
         $error = "Enter a name";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = "Enter a valid email";
     } elseif (strlen($password) < 8) {
+        echo $password;
         $error = "Enter a password of at least 8 characters";
     } else {
         // 1. Hash the password 
@@ -30,10 +33,11 @@ if(isset($_POST["submit"])){
         // 3. Build the INSERT query.
         $sql = "INSERT INTO user (username, email, password, gender) VALUES ('$username', '$email', '$passwordHash', '$gender')";
 
+
         // 4. Execute the INSERT query 
         try {
             mysqli_query($conn, $sql);
-            header("Location: ../../../views/login.php");
+            header("Location: /../views/login.php");
             exit;
         } catch (mysqli_sql_exception $e) {
             if ((int)$e->getCode() === 1062) {
@@ -44,10 +48,19 @@ if(isset($_POST["submit"])){
             }
 
             // Redirect back to the signup page to display error
-            header("Location: ../../../views/signup.php");
+            header("Location: ../views/signup.php");
             exit;
         }
     }
 }
 
+    // Redirect if validation fails
+    if ($error !== "") {
+    
+        $_SESSION['error'] = $error;
+    
+        header("Location: ../views/signup.php");
+        exit;
+    }
+    
 ?>
